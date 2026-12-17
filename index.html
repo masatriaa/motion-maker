@@ -701,6 +701,177 @@ html{scroll-padding-top:116px}
   #rssl .rs-it{flex-basis:142px;}
 }
 
+
+
+/* ===== HEADER v6: high-contrast sticky navigation + mobile two-row layout ===== */
+.lp-head{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  width:100%;
+  color:#1E1233;
+  background:rgba(255,248,224,.98);
+  -webkit-backdrop-filter:saturate(1.25) blur(14px);
+  backdrop-filter:saturate(1.25) blur(14px);
+  border-bottom:1px solid #E8C96B;
+  box-shadow:0 8px 24px rgba(30,18,51,.14);
+}
+.lp-head::after{
+  content:"";
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:3px;
+  background:linear-gradient(90deg,#6D28D9 0%,#A855F7 48%,#F2B92D 100%);
+  pointer-events:none;
+}
+.lp-head__row{
+  min-height:70px;
+  align-items:center;
+  gap:12px;
+}
+.lp-brand{
+  color:#20113F!important;
+  font-weight:800;
+  letter-spacing:-.025em;
+}
+.lp-brand__mark{
+  background:linear-gradient(135deg,#8B3CF0,#4C1D95);
+  box-shadow:0 3px 10px rgba(91,33,182,.28);
+}
+.lp-nav{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-width:0;
+  overflow:visible;
+  padding:0;
+  margin:0 auto;
+  -webkit-mask-image:none;
+  mask-image:none;
+}
+.lp-nav a{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  flex:0 0 auto;
+  padding:9px 12px;
+  border:1px solid #D8C9F3;
+  border-radius:999px;
+  background:rgba(255,255,255,.82);
+  color:#38205F!important;
+  font:800 .79rem/1.1 var(--lp-font-body);
+  text-decoration:none;
+  white-space:nowrap;
+  box-shadow:0 2px 5px rgba(46,25,82,.05);
+  transition:background .18s ease,color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease;
+}
+.lp-nav a:hover,
+.lp-nav a:focus-visible{
+  color:#fff!important;
+  background:#5B21B6;
+  border-color:#5B21B6;
+  box-shadow:0 5px 14px rgba(91,33,182,.22);
+  transform:translateY(-1px);
+}
+.lp-head .lp-btn--sm{
+  min-height:42px;
+  padding:0 17px;
+  border:0;
+  border-radius:999px;
+  background:linear-gradient(135deg,#6D28D9,#4C1D95);
+  color:#fff;
+  font-size:.84rem;
+  box-shadow:0 6px 16px rgba(76,29,149,.25);
+}
+.lp-head .lp-btn--sm:hover{
+  background:linear-gradient(135deg,#7C3AED,#5B21B6);
+  box-shadow:0 8px 20px rgba(76,29,149,.3);
+}
+
+@media(max-width:899px){
+  html{scroll-padding-top:136px!important}
+  .lp-head__row{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand cta" "nav nav";
+    align-items:center;
+    justify-content:initial;
+    min-height:0;
+    gap:8px 10px!important;
+    padding-top:9px;
+    padding-bottom:11px;
+    flex-wrap:initial!important;
+  }
+  .lp-brand{
+    grid-area:brand;
+    display:flex;
+    flex:initial!important;
+    min-width:0;
+    align-items:center;
+    gap:8px!important;
+    color:#20113F!important;
+    font-size:clamp(.78rem,3.2vw,.96rem)!important;
+    line-height:1.1;
+    letter-spacing:-.035em;
+    white-space:nowrap;
+  }
+  .lp-brand__mark{
+    width:28px;
+    height:28px;
+    flex:0 0 28px;
+  }
+  .lp-head__row>.lp-btn{
+    grid-area:cta;
+    flex:0 0 auto!important;
+    min-height:38px;
+    padding:0 clamp(10px,2.8vw,15px)!important;
+    font-size:clamp(.7rem,2.7vw,.82rem)!important;
+    white-space:nowrap;
+  }
+  .lp-nav{
+    grid-area:nav;
+    order:initial!important;
+    display:flex!important;
+    flex:initial!important;
+    flex-wrap:wrap;
+    align-items:stretch;
+    justify-content:center;
+    width:100%;
+    min-width:0;
+    gap:6px;
+    padding:0!important;
+    margin:0!important;
+    overflow:visible!important;
+    -webkit-mask-image:none!important;
+    mask-image:none!important;
+  }
+  .lp-nav a{
+    flex:1 1 calc(33.333% - 6px);
+    min-width:0;
+    min-height:32px;
+    padding:7px 5px;
+    font-size:clamp(.69rem,2.15vw,.78rem);
+    line-height:1.05;
+    text-align:center;
+    white-space:nowrap;
+  }
+  #kenalan,#lihat,#style,#langkah,#harga,#faq{
+    scroll-margin-top:136px!important;
+  }
+}
+@media(max-width:380px){
+  .lp-head__row{gap:7px 7px!important;padding-top:8px;padding-bottom:9px}
+  .lp-brand{font-size:.76rem!important;gap:6px!important}
+  .lp-brand__mark{width:26px;height:26px;flex-basis:26px}
+  .lp-head__row>.lp-btn{min-height:36px;padding:0 9px!important;font-size:.69rem!important}
+  .lp-nav{gap:5px}
+  .lp-nav a{min-height:31px;padding:7px 3px;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .lp-nav a{transition:none}
+}
+
 </style>
 </head>
 
