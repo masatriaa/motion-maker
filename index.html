@@ -567,6 +567,140 @@ html{scroll-padding-top:116px}
 /* ===== v11 ===== */
 .fr.cur{transform:none}
 .vp.plain .vp-pl iframe{pointer-events:auto}.vp.plain .vp-pp,.vp.plain .vp-sd{display:none!important}
+
+
+/* ===== REVISI RESPONSIVE: galeri hasil + bingkai video + tipografi mobile ===== */
+/* Galeri contoh video: seluruh kartu tersusun rapi, tidak ada scroll horizontal. */
+#gal.lp-gal{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  align-items:start;
+  width:100%;
+  max-width:1120px!important;
+  margin:0 auto!important;
+  padding:8px 0 22px!important;
+  gap:30px 20px!important;
+  overflow:visible!important;
+  scroll-snap-type:none!important;
+  scrollbar-width:auto;
+}
+#gal.lp-gal>li{
+  flex:none!important;
+  width:auto!important;
+  min-width:0;
+  scroll-snap-align:none!important;
+}
+#bukti .bk-nav{display:none!important}
+#gal .bk-f{margin:0 0 18px;}
+#gal .vp{
+  border:2px solid #B794FF;
+  border-radius:20px;
+  background:#160C2D;
+  box-shadow:0 0 0 3px rgba(139,92,246,.14),0 14px 34px rgba(65,36,125,.22);
+}
+#gal .bk-lb{
+  left:10px;
+  right:10px;
+  bottom:-14px;
+  border:1.5px solid rgba(167,139,250,.78);
+  box-shadow:0 8px 22px rgba(76,29,149,.2);
+  transform:rotate(-.8deg);
+}
+
+/* Bingkai ungu konsisten untuk lima video portrait siap upload. */
+#rssl{align-items:flex-start;padding:10px 8px 16px;gap:18px;}
+#rssl .rs-it{
+  flex:0 0 160px;
+  min-width:0;
+  padding:6px 6px 10px;
+  border:1px solid rgba(183,148,255,.32);
+  border-radius:22px;
+  background:linear-gradient(155deg,rgba(124,58,237,.16),rgba(255,255,255,.035));
+  box-shadow:0 10px 24px rgba(0,0,0,.18);
+}
+#rssl .rs-it .vp{
+  border:2px solid #B794FF;
+  border-radius:16px;
+  box-shadow:0 0 0 3px rgba(124,58,237,.18),0 10px 24px rgba(0,0,0,.3);
+}
+#rssl .rs-it b{
+  min-height:2.45em;
+  padding:0 4px;
+  color:#F2EBFF;
+  font-size:.9rem;
+  line-height:1.3;
+}
+
+/* Portrait-to-landscape: bingkai dibuat satu keluarga dengan video headline. */
+.rs-pl .rs-p{
+  padding:5px;
+  border:1px solid rgba(183,148,255,.46);
+  border-radius:22px;
+  background:linear-gradient(155deg,#3B1A7A,#120A28);
+  box-shadow:0 12px 30px rgba(0,0,0,.32),0 0 24px rgba(124,58,237,.2);
+}
+.rs-pl .rs-p .vp,
+.rs-pl .rs-ld .vp{
+  border:2px solid #B794FF;
+  border-radius:16px;
+  box-shadow:0 0 0 3px rgba(124,58,237,.18),0 12px 28px rgba(0,0,0,.28);
+}
+.rs-pl .rs-ld .vp{border-radius:16px;}
+.rs-pl .rs-ld small{
+  color:#D8C9FF;
+  font-weight:700;
+  letter-spacing:.01em;
+}
+
+/* Hero mobile: headline kembali menjadi elemen paling dominan.
+   Teks isi dan poin dibuat seragam agar hierarki mudah dibaca. */
+@media(max-width:1023px){
+  #gal.lp-gal{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px 18px!important;}
+}
+@media(max-width:639px){
+  #gal.lp-gal{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 14px!important;padding:6px 0 18px!important;}
+  #gal .bk-lb{left:7px;right:7px;padding:8px 10px;}
+  #gal .bk-lb b{font-size:.82rem;}
+
+  body{font-size:16px;line-height:1.6;}
+  .lp-h1{
+    font-size:clamp(2rem,8.3vw,2.45rem);
+    line-height:1.1;
+    letter-spacing:-.04em;
+    max-width:100%;
+  }
+  .lp-h1 .lp-nw{white-space:normal;}
+  .lp-h1 .lp-grad{display:block;max-width:100%;}
+  .lp-sub{
+    font-size:clamp(1rem,4.2vw,1.12rem);
+    line-height:1.5;
+    margin-bottom:20px;
+  }
+  .lp-nots li{font-size:1rem;line-height:1.35;}
+  .lp-hero__note{font-size:.9rem;line-height:1.5;}
+  .lp-h2{font-size:clamp(1.65rem,7vw,2.05rem);line-height:1.14;}
+  .lp-lead,
+  .lp-block__a,
+  .lp-step p,
+  .lp-pain span,
+  .lp-bonusblk__desc,
+  .lp-offer__desc,
+  .lp-faq__a,
+  .rs-t p,
+  .lp-final p,
+  .in-c p{
+    font-size:1rem;
+    line-height:1.55;
+  }
+  #rssl .rs-it{flex-basis:150px;}
+}
+@media(max-width:360px){
+  .lp-h1{font-size:2rem;}
+  .lp-nots li{font-size:.96rem;}
+  #gal.lp-gal{gap:24px 10px!important;}
+  #rssl .rs-it{flex-basis:142px;}
+}
+
 </style>
 </head>
 
@@ -716,8 +850,7 @@ html{scroll-padding-top:116px}
       <p class="lp-lead">Semua video ini dihasilkan pakai akun Claude versi gratis. Tanpa langganan, tanpa aplikasi edit.</p>
     </div>
 
-    <!-- 6 frame video YouTube Shorts, 22 style total. Nama style ada di chips tiap frame. -->
-    <div class="bk-nav"><button type="button" class="bk-b" data-d="-1" aria-label="Sebelumnya">&larr;</button><button type="button" class="bk-b" data-d="1" aria-label="Berikutnya">&rarr;</button></div>
+    <!-- Galeri contoh video responsif; seluruh frame tampil dalam grid tanpa scroll horizontal. -->
     <ul class="lp-gal" id="gal"><li><figure class="bk-f"><div class="vp" data-id="CopaXYOqB88" data-t="Telur"></div><figcaption class="bk-lb"><b>Telur</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="0TD_B6ll6cA" data-t="Bos Nyamar"></div><figcaption class="bk-lb"><b>Bos Nyamar</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="jg9Upq4H3LA" data-t="Kulkas"></div><figcaption class="bk-lb"><b>Kulkas</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="DqhC2fNJAk0" data-t="Popcorn"></div><figcaption class="bk-lb"><b>Popcorn</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="oVuZxaqPoQw" data-t="Gaji Habis Duluan"></div><figcaption class="bk-lb"><b>Gaji Habis Duluan</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="5XAzPQ71v-c" data-t="Istighfar"></div><figcaption class="bk-lb"><b>Istighfar</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="2Hu-d2ah16g" data-t="Naga"></div><figcaption class="bk-lb"><b>Naga</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="7gIuclTumi4" data-t="Pacaran VS Taaruf"></div><figcaption class="bk-lb"><b>Pacaran VS Taaruf</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="3oKyE5nRhnQ" data-t="Kapal"></div><figcaption class="bk-lb"><b>Kapal</b></figcaption></figure></li><li><figure class="bk-f"><div class="vp" data-id="lZ7VxRdPVbQ" data-t="Typography"></div><figcaption class="bk-lb"><b>Typography</b></figcaption></figure></li></ul>
     <div class="lp-paths">
       <h3>Habis videonya jadi, <span class="lp-grad-d">mau dipakai buat apa?</span></h3>
