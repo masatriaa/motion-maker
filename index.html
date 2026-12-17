@@ -182,6 +182,12 @@ h1,h2,h3,p,ul{margin-top:0}
 .lp-h1{margin:0 0 18px;font-family:var(--lp-font-head);font-weight:800;font-size:clamp(2.05rem,6.2vw,3.4rem);line-height:1.1;letter-spacing:-.03em}
 .lp-h1__a{display:block}
 .lp-nw{white-space:nowrap}
+/* Mobile: izinkan headline membungkus agar tidak terpotong di Safari iPhone/Android. */
+@media(max-width:600px){
+  .lp-h1{font-size:clamp(1.7rem,7vw,2.2rem);line-height:1.12;letter-spacing:-.035em;max-width:100%;overflow-wrap:break-word}
+  .lp-h1 .lp-nw{white-space:normal}
+  .lp-h1 .lp-grad{display:block;max-width:100%}
+}
 .lp-sub{margin:0 0 26px;font-size:clamp(1.125rem,2.6vw,1.375rem);line-height:1.45;color:var(--lp-text-d);max-width:30em}
 .lp-sub strong{color:#fff;font-weight:700}
 .lp-nots{list-style:none;margin:0 0 32px;padding:0;display:flex;flex-wrap:wrap;gap:10px}
@@ -500,7 +506,8 @@ html{scroll-padding-top:116px}
 .fr.cur{border-color:#F5B82E;box-shadow:0 30px 60px rgba(0,0,0,.55),0 0 46px rgba(245,184,46,.35)}
 .fr-v{position:relative;width:100%;height:100%;border-radius:20px;overflow:hidden;background:#000}
 .fr-v img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none}
-.fr-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:0;transition:opacity .5s}.fr-v iframe.on{opacity:1}
+/* Iframe tetap terlihat; fade-in/fade-out dikendalikan oleh wrapper .vp-pl. */
+.fr-v iframe{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none;opacity:1;transition:opacity .5s}
 .fr-l{position:absolute;left:8px;bottom:8px;z-index:2;display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:rgba(11,6,24,.78);color:#fff;font:700 .7rem var(--lp-font-body)}
 .fr-l i{width:7px;height:7px;border-radius:50%;background:#F5B82E}
 .fr-s{position:absolute;right:8px;top:8px;z-index:3;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(11,6,24,.78);color:#fff;cursor:pointer}.fr-s svg{width:18px;height:18px}.fr-s[hidden]{display:none}
@@ -1240,9 +1247,15 @@ var I={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="#fff"/><
 on:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
 off:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4H4z" fill="#fff"/><path d="M16 9.2l5 5.6M21 9.2l-5 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'};
 var M={list:[],
-claim:function(p,user){if(user){M.list.forEach(function(q){if(q!==p&&q.act)q.stop()});return true}
-if(M.list.some(function(q){return q.act&&q.user}))return false;
-M.list.forEach(function(q){if(q!==p&&q.act&&q.group!==p.group)q.stop()});return true},
+claim:function(p,user){
+  /* Autoplay dalam satu carousel hanya boleh menyisakan satu video aktif.
+     Saat pengguna memutar video manual, hentikan juga player lain di halaman. */
+  M.list.forEach(function(q){
+    if(q===p||!q.act)return;
+    if(user||q.group===p.group)q.stop();
+  });
+  return true;
+},
 refresh:function(){M.list.forEach(function(p){if(!p.amb)return;if(p.want&&!p.act)p.start(p.pref,false);else if(!p.want&&p.act)p.stop()})}};
 function P(el,o){o=o||{};var d=el.dataset,p=this;p.el=el;p.id=o.id!==undefined?o.id:(d.id||"");p.t=o.t||d.t||"Video";
 p.amb=(o.mode||d.mode)==="ambient";p.group=o.group||d.group||("g"+M.list.length);p.pref=o.snd!==undefined?o.snd:d.snd==="1";
@@ -1260,10 +1273,16 @@ var l=p.el.querySelector(".fr-l");if(lb){if(!l){l=document.createElement("span")
 p.el.setAttribute("aria-label",p.t);p.ui()};
 P.prototype.start=function(snd,user){var p=this;if(p.act||!p.id)return;if(!M.claim(p,!!user))return;
 p.act=true;p.user=!!user;p.autoMuted=false;p.userPaused=false;p.rt=0;p.el.classList.add("act");
-if(p.parked&&p.yt){p.parked=false;if(user&&snd&&p.muted)p.toggleMute(false);try{p.yt.playVideo()}catch(e){}p.ui();return}
 p.muted=!snd;
+if(p.parked&&p.yt){
+  p.parked=false;
+  /* Saat autoplay dilanjutkan setelah scroll, pastikan tetap muted. */
+  try{if(p.muted){p.yt.mute();}else{p.yt.unMute();p.yt.setVolume(100);}p.yt.playVideo();}catch(e){}
+  p.ui();return;
+}
 loadYT(function(){if(!p.act||p.yt||p.plain)return;var d=document.createElement("div");p.pl.appendChild(d);
-var v={autoplay:1,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0,mute:snd?0:1};
+/* Jalankan autoplay hanya setelah onReady sempat mengatur mute. */
+var v={autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0};
 if(/^https?:$/.test(location.protocol))v.origin=location.origin;
 if(p.amb){v.loop=1;v.playlist=p.id}
 p.yt=new YT.Player(d,{host:HOST,videoId:p.id,width:"100%",height:"100%",playerVars:v,events:{
@@ -1289,20 +1308,32 @@ window.__VP=M;
 function $(i){return document.getElementById(i)}
 /* video statis (hasil, contoh video, portrait-landscape) */
 [].forEach.call(document.querySelectorAll(".vp"),function(el){new P(el)});
-/* ===== HERO: isi 3-5 video (cukup ID). Video tengah autoplay dengan suara, berhenti saat hero tidak terlihat ===== */
+/* ===== HERO: 5 video. Video tengah autoplay muted; pause saat headline keluar dari viewport. ===== */
 var HV=[{id:"7gIuclTumi4",t:"Pacaran VS Taaruf"},{id:"5XAzPQ71v-c",t:"Arti Istighfar"},{id:"CopaXYOqB88",t:"Telur"},{id:"2Hu-d2ah16g",t:"Naga"},{id:"lZ7VxRdPVbQ",t:"Typography"}];
 var fan=$("fan");
-if(fan){var wt,act=Math.floor(HV.length/2),fv=true,tt=$("fant"),moved=false,x0=null;
+if(fan){var act=Math.floor(HV.length/2),fv=false,tt=$("fant"),moved=false,x0=null;
 fan.innerHTML=HV.map(function(v,i){return '<div class="fr" data-i="'+i+'" role="button" tabindex="0" aria-label="'+v.t+'"><div class="fr-v" data-id="'+v.id+'" data-t="'+v.t+'" data-lb="'+v.t+'" data-mode="ambient" data-group="hero" data-snd="0" data-io="none" data-keep="1"></div></div>'}).join("");
 var F=[].slice.call(fan.children),HP=F.map(function(f){return new P(f.firstChild)});
-var lay=function(){F.forEach(function(f,i){var d=i-act;f.style.setProperty("--d",d);f.style.setProperty("--a",Math.abs(d));f.classList.toggle("hid",Math.abs(d)>2);f.classList.toggle("cur",!d);HP[i].noclick=!!d;if(d)HP[i].want=false});tt.textContent=HV[act].t;M.refresh();clearTimeout(wt);wt=setTimeout(function(){HP[act].want=fv;M.refresh()},220)};
+var lay=function(){
+  F.forEach(function(f,i){
+    var d=i-act;
+    f.style.setProperty("--d",d);f.style.setProperty("--a",Math.abs(d));
+    f.classList.toggle("hid",Math.abs(d)>2);f.classList.toggle("cur",!d);
+    HP[i].noclick=!!d;
+    HP[i].want=(!d&&fv);
+  });
+  tt.textContent=HV[act].t;
+  M.refresh();
+};
 var go=function(n){n=Math.max(0,Math.min(HV.length-1,n));if(n!==act){act=n;lay()}};
 fan.addEventListener("click",function(e){if(moved){moved=false;return}if(e.target.closest(".vp-pp,.vp-sd"))return;var f=e.target.closest(".fr");if(f)go(+f.dataset.i)});
 fan.addEventListener("keydown",function(e){if(e.key==="ArrowLeft")go(act-1);else if(e.key==="ArrowRight")go(act+1);else if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("fr")){e.preventDefault();go(+e.target.dataset.i)}});
 fan.addEventListener("pointerdown",function(e){x0=e.clientX});
 window.addEventListener("pointerup",function(e){if(x0===null)return;var dx=e.clientX-x0;x0=null;if(Math.abs(dx)>45){moved=true;go(act+(dx<0?1:-1))}});
 [].forEach.call(document.querySelectorAll(".fan-b"),function(b){b.addEventListener("click",function(){go(act+ +b.dataset.d)})});
-if("IntersectionObserver"in window)new IntersectionObserver(function(en){fv=en[0].isIntersecting;HP[act].want=fv;M.refresh()},{threshold:.25}).observe(fan);
+if("IntersectionObserver"in window){
+  new IntersectionObserver(function(en){fv=!!en[0].isIntersecting;lay()},{threshold:.25}).observe(fan);
+}else{fv=true}
 lay()}
 /* ===== STYLE: tab per video (isi id = ID YouTube). Teks deskripsi dan daftar style bisa diubah di sini ===== */
 var ALL=["Minimalist","Swiss","Corporate","Flat Design","UI/UX","Infographic","Memphis","Typography","Kinetic Typography","Liquid","Glitch","Parallax 2.5D","Isometric","2D Character","Paper Cutout","Comic","Mixed Media","Stop Motion","Doodle","Cinematic","Cyberpunk","Retro"];
