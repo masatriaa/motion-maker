@@ -514,15 +514,18 @@ html{scroll-padding-top:116px}
 .fan-c{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:6px;color:#CDB8FF;font-weight:700;font-size:.85rem}
 .fan-b{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(176,139,255,.6);background:rgba(255,255,255,.06);color:#fff;font-size:1.05rem;cursor:pointer}.fan-b:hover{background:rgba(124,58,237,.4)}
 @media(max-width:560px){.fan{height:340px}.fr{--st:88px;width:152px;margin-left:-76px}}
-.rib-sec{background:linear-gradient(180deg,var(--lp-ink) 50%,#fff 50%);padding:0;overflow:hidden}
-.rib{position:relative;height:200px}
-.rb{position:absolute;left:-4%;right:-4%;height:60px;display:flex;align-items:center;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.3)}
-.rb-a{top:28px;transform:rotate(-2.2deg);background:linear-gradient(90deg,#F5B82E,#FFD76A,#F5B82E);color:#2A1259}
-.rb-b{top:98px;transform:rotate(1.8deg);background:linear-gradient(90deg,#4C1D95,#7C3AED,#4C1D95);color:#fff}
+
+/* 22 Style: dua pita bergerak menjadi pemisah antar-section.
+   Pita kuning selalu di atas, pita ungu di bawah, tanpa saling menyilang. */
+.rib-sec{background:linear-gradient(180deg,var(--lp-ink) 0%,var(--lp-ink) 30%,#fff 100%);padding:0;overflow:hidden}
+.rib{position:relative;height:190px;display:block}
+.rb{position:absolute;left:0;right:0;height:58px;display:flex;align-items:center;overflow:hidden;box-shadow:0 10px 24px rgba(0,0,0,.22);border-top:1px solid rgba(255,255,255,.28);border-bottom:1px solid rgba(11,6,24,.12)}
+.rb-a{top:20px;transform:none;background:linear-gradient(90deg,#F5B82E 0%,#FFE08A 48%,#F5B82E 100%);color:#2A1259}
+.rb-b{top:94px;transform:none;background:linear-gradient(90deg,#4C1D95 0%,#8B4DF5 50%,#4C1D95 100%);color:#fff}
 .rb-t{display:flex;align-items:center;gap:22px;width:max-content;padding-right:22px;animation:rbl 46s linear infinite}.rb-b .rb-t{animation-duration:52s;animation-direction:reverse}
 @keyframes rbl{to{transform:translateX(-50%)}}.rb:hover .rb-t{animation-play-state:paused}
 .rb-i{font:800 1.4rem var(--lp-font-head);letter-spacing:-.02em;white-space:nowrap}.rb-i sup{margin-left:4px;font:700 .62rem var(--lp-font-body);opacity:.65;vertical-align:top}.rb-d{opacity:.85}
-@media(max-width:560px){.rb-i{font-size:1.15rem}.rib{height:180px}}
+@media(max-width:560px){.rb-i{font-size:1.15rem}.rib{height:174px}.rb{height:54px}.rb-a{top:18px}.rb-b{top:88px}}
 
 /* ===== v7: pilihan style per kelompok ===== */
 .ss-tabs{position:relative;display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:26px 0 34px}
@@ -562,7 +565,10 @@ html{scroll-padding-top:116px}
 
 /* ===== v10 ===== */
 .fan-h{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 0 4px;color:#CDB8FF;font-size:.8rem;font-weight:600;text-align:center}.fan-h svg{flex:0 0 16px;width:16px;height:16px}
-.ss-v{transition:transform .4s}.ss-v:has(.ss-f.act){transform:none}
+/* 22 Style: frame selalu tegak dan stabil, tanpa animasi rotasi saat video dipilih. */
+.ss-v{transform:none!important;transition:box-shadow .2s ease!important}
+.ss-v.sw{animation:none!important}
+.ss-v:has(.ss-f.act){transform:none!important}
 
 /* ===== v11 ===== */
 .fr.cur{transform:none}
@@ -646,6 +652,13 @@ html{scroll-padding-top:116px}
   box-shadow:0 0 0 3px rgba(124,58,237,.18),0 12px 28px rgba(0,0,0,.28);
 }
 .rs-pl .rs-ld .vp{border-radius:16px;}
+/* Pastikan player 16:9 punya bidang klik dan iframe penuh di semua browser mobile. */
+.rs-pl .rs-ld{min-width:0;width:100%;}
+.rs-pl .rs-ld .vp.land{display:block;position:relative;width:100%;height:auto;min-width:0;aspect-ratio:16/9;overflow:hidden;isolation:isolate;}
+.rs-pl .rs-ld .vp-pl{position:absolute;inset:0;z-index:1;width:100%;height:100%;}
+.rs-pl .rs-ld .vp-pl iframe{display:block;position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;}
+.rs-pl .rs-ld .vp-play{z-index:4;}
+.rs-pl .rs-ld .vp-i{z-index:0;}
 .rs-pl .rs-ld small{
   color:#D8C9FF;
   font-weight:700;
@@ -1199,7 +1212,7 @@ html{scroll-padding-top:116px}
       <div class="rs-c"><div class="rs-t"><h3>Video portrait siap upload</h3><p>Format 9:16 untuk Reels, TikTok, Shorts, dan Facebook. Semua video di bawah dibuat 100% pakai Claude versi free.</p><div class="bk-nav" style="justify-content:flex-start"><button type="button" class="bk-b" data-t="#rssl" data-d="-1" aria-label="Sebelumnya">&larr;</button><button type="button" class="bk-b" data-t="#rssl" data-d="1" aria-label="Berikutnya">&rarr;</button></div></div>
         <div class="rs-v"><div class="rs-sl" id="rssl"><div class="rs-it"><div class="vp" data-id="DqhC2fNJAk0" data-t="Popcorn"></div><b>Popcorn</b></div><div class="rs-it"><div class="vp" data-id="nX9pL_9dlO4" data-t="Lebih horror dari setan"></div><b>Lebih horror dari setan</b></div><div class="rs-it"><div class="vp" data-id="3oKyE5nRhnQ" data-t="Kapal"></div><b>Kapal</b></div><div class="rs-it"><div class="vp" data-id="YZrjwpmTIKQ" data-t="Ketindihan"></div><b>Ketindihan</b></div><div class="rs-it"><div class="vp" data-id="nI527ggU2TI" data-t="Gaji Gak Pernah Utuh Eps 1"></div><b>Gaji Gak Pernah Utuh Eps 1</b></div></div><div class="pf"><span><svg viewBox="0 0 24 24" fill="#E4405F" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>Reels</span><span><svg viewBox="0 0 24 24" fill="#111" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>TikTok</span><span><svg viewBox="0 0 24 24" fill="#FF0000" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>Shorts</span><span><svg viewBox="0 0 24 24" fill="#1877F2" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>Facebook</span></div></div></div>
       <div class="rs-c"><div class="rs-t"><h3>Portrait bisa jadi landscape</h3><p>Mau upload ke YouTube long form? Tinggal minta Claude ubah videomu ke 16:9, atau gabungkan beberapa video jadi satu.</p></div>
-        <div class="rs-v rs-pl"><div class="rs-p"><div class="vp" data-id="0TD_B6ll6cA" data-t="Video portrait" data-mode="ambient" data-group="pair" data-io="want" data-keep="1"></div></div><div class="rs-ar"><span>minta Claude</span><i>&rarr;</i></div><div class="rs-ld"><div class="vp land" data-id="AgYaqXju08g" data-t="Video landscape" data-mode="ambient" data-group="pair" data-io="want" data-keep="1"></div><small>16:9 &middot; YouTube long form</small></div></div></div>
+        <div class="rs-v rs-pl"><div class="rs-p"><div class="vp" data-id="0TD_B6ll6cA" data-t="Video portrait" data-mode="ambient" data-group="pair" data-io="want" data-keep="1"></div></div><div class="rs-ar"><span>minta Claude</span><i>&rarr;</i></div><div class="rs-ld"><div class="vp land" data-id="AgYaqXju08g" data-t="Video landscape" data-mode="ambient" data-group="pair" data-io="want" data-keep="1" data-preload="1"></div><small>16:9 &middot; YouTube long form</small></div></div></div>
       <div class="rs-c"><div class="rs-t"><h3>Jalan di HP atau laptop</h3><p>Pilih yang kamu punya. Kamu cukup ngobrol dengan Claude dan menyimpan hasilnya.</p></div>
         <div class="rs-v"><div class="rs-dv"><svg class="dvs" viewBox="0 0 240 140" aria-hidden="true"><rect x="14" y="12" width="150" height="96" rx="8" fill="#120A28" stroke="#CDB8FF" stroke-width="3"/><clipPath id="c1b"><rect x="17" y="15" width="144" height="90" rx="5"/></clipPath><g clip-path="url(#c1b)"><rect x="17" y="15" width="144" height="90" fill="#241743"/><circle class="a1" cx="50" cy="80" r="13" fill="#F5B82E"/><rect x="80" y="28" width="64" height="8" rx="4" fill="#fff" opacity=".7"/><rect class="a2" x="80" y="56" width="60" height="8" rx="4" fill="#8B4DF5"/><rect class="a2 d2" x="80" y="72" width="42" height="8" rx="4" fill="#CDB8FF"/></g><path d="M4 112h170l-6 8H10z" fill="#CDB8FF"/><g class="fl"><rect x="186" y="34" width="46" height="92" rx="10" fill="#120A28" stroke="#CDB8FF" stroke-width="3"/><rect x="203" y="38" width="12" height="3" rx="1.5" fill="#CDB8FF"/><clipPath id="c2b"><rect x="189" y="44" width="40" height="78" rx="6"/></clipPath><g clip-path="url(#c2b)"><rect x="189" y="44" width="40" height="78" fill="#2E1566"/><rect class="a3" x="196" y="60" width="26" height="26" rx="6" fill="#F5B82E"/><rect x="196" y="100" width="26" height="6" rx="3" fill="#CDB8FF"/></g></g></svg></div><div class="pf"><span class="ok">Laptop</span><span class="ok">HP</span></div></div></div>
       <div class="rs-c"><div class="rs-t"><h3>Bersuara pakai tools gratisan</h3><p>Tips bikin voice over dan efek suara pakai tools gratis ada di bonus Hack AI Voiceover. Suaranya disusun supaya pas dengan animasinya.</p></div>
@@ -1743,62 +1756,132 @@ var AC;document.querySelectorAll(".sfx button").forEach(function(b){b.addEventLi
 /* ===== PEMUTAR VIDEO TERPUSAT: hanya satu video yang boleh jalan, suara tidak bertabrakan ===== */
 (function(){
 var API=0,Q=[],HOST="https://www.youtube-nocookie.com";
-function loadYT(cb){if(window.YT&&YT.Player){cb();return}Q.push(cb);if(API)return;API=1;var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(typeof prev==="function"){try{prev()}catch(e){}}Q.splice(0).forEach(function(f){f()})};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;document.head.appendChild(s)}
+function loadYT(cb){if(window.YT&&YT.Player){cb();return}Q.push(cb);if(API)return;API=1;var prev=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=function(){if(typeof prev==="function"){try{prev()}catch(e){}}Q.splice(0).forEach(function(f){f()})};var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.async=true;s.onerror=function(){API=0};document.head.appendChild(s)}
+/* Mulai muat API lebih awal agar interaksi pertama tidak menunggu unduhan library. */
+loadYT(function(){});
 var I={play:'<svg viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" fill="#fff"/></svg>',pause:'<svg viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="#fff"/></svg>',
 on:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4H4z" fill="#fff"/><path d="M16 8.5a5 5 0 010 7M18.6 6a8.5 8.5 0 010 12" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>',
 off:'<svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.6l4.9 4V5.5l-4.9 4H4z" fill="#fff"/><path d="M16 9.2l5 5.6M21 9.2l-5 5.6" stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none"/></svg>'};
 var M={list:[],
 claim:function(p,user){
-  /* Autoplay dalam satu carousel hanya boleh menyisakan satu video aktif.
-     Saat pengguna memutar video manual, hentikan juga player lain di halaman. */
-  M.list.forEach(function(q){
-    if(q===p||!q.act)return;
-    if(user||q.group===p.group)q.stop();
-  });
+  /*
+    Manual play: pause semua player lain.
+    Autoplay: jangan pernah mengalahkan video yang sedang diputar manual;
+    player dalam satu group boleh berjalan bersama (portrait + landscape).
+    Group lain tetap saling eksklusif agar audio tidak bertabrakan.
+  */
+  if(user){M.list.forEach(function(q){if(q!==p&&q.act)q.stop()});return true;}
+  if(M.list.some(function(q){return q!==p&&q.act&&q.user}))return false;
+  M.list.forEach(function(q){if(q!==p&&q.act&&q.group!==p.group)q.stop()});
   return true;
 },
 refresh:function(){M.list.forEach(function(p){if(!p.amb)return;if(p.want&&!p.act)p.start(p.pref,false);else if(!p.want&&p.act)p.stop()})}};
 function P(el,o){o=o||{};var d=el.dataset,p=this;p.el=el;p.id=o.id!==undefined?o.id:(d.id||"");p.t=o.t||d.t||"Video";
 p.amb=(o.mode||d.mode)==="ambient";p.group=o.group||d.group||("g"+M.list.length);p.pref=o.snd!==undefined?o.snd:d.snd==="1";
-p.act=false;p.user=false;p.muted=true;p.want=false;p.noclick=false;p.autoMuted=false;p.keep=o.keep!==undefined?o.keep:d.keep==="1";p.ready=false;p.parked=false;
+p.act=false;p.user=false;p.muted=true;p.want=false;p.noclick=false;p.autoMuted=false;p.keep=o.keep!==undefined?o.keep:d.keep==="1";p.ready=false;p.parked=false;p.loading=false;p.wantSound=false;
 el.classList.add("vp");
-el.innerHTML='<img class="vp-i" alt="" decoding="async" loading="lazy"><div class="vp-pl"></div><button type="button" class="vp-play" aria-label="Putar video"></button><button type="button" class="vp-pp" aria-label="Jeda"></button><button type="button" class="vp-sd" aria-label="Nyalakan suara"></button>';
+el.innerHTML='<img class="vp-i" alt="" decoding="async" loading="lazy"><div class="vp-pl"></div><button type="button" class="vp-play" aria-label="Putar video"></button><button type="button" class="vp-pp" aria-label="Jeda video"></button><button type="button" class="vp-sd" aria-label="Nyalakan suara"></button>';
 p.img=el.querySelector(".vp-i");p.pl=el.querySelector(".vp-pl");p.bp=el.querySelector(".vp-pp");p.bs=el.querySelector(".vp-sd");
 el.addEventListener("click",function(e){var b=e.target.closest("button");if(b===p.bs){p.toggleMute(true);return}if(p.act){p.pause();return}if(p.id&&!p.noclick)p.start(true,true)});
 M.list.push(p);p.setSource(p.id,p.t,o.lb!==undefined?o.lb:(d.lb||""));
 var io=o.io||d.io||"stop";
-if("IntersectionObserver"in window&&io!=="none"){new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(io==="want"){p.want=v;M.refresh()}else if(!v&&p.act){p.stop();M.refresh()}},{threshold:io==="want"?.4:.15}).observe(el)}}
-P.prototype.setSource=function(id,t,lb){var p=this;p.stop(true);p.id=id;p.t=t||p.t;p.el.classList.toggle("empty",!id);
-if(id)p.img.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";else p.img.removeAttribute("src");
-var l=p.el.querySelector(".fr-l");if(lb){if(!l){l=document.createElement("span");l.className="fr-l";p.el.appendChild(l)}l.innerHTML="<i></i>";l.appendChild(document.createTextNode(lb))}else if(l)l.remove();
-p.el.setAttribute("aria-label",p.t);p.ui()};
-P.prototype.start=function(snd,user){var p=this;if(p.act||!p.id)return;if(!M.claim(p,!!user))return;
-p.act=true;p.user=!!user;p.autoMuted=false;p.userPaused=false;p.rt=0;p.el.classList.add("act");
-p.muted=!snd;
-if(p.parked&&p.yt){
-  p.parked=false;
-  /* Saat autoplay dilanjutkan setelah scroll, pastikan tetap muted. */
-  try{if(p.muted){p.yt.mute();}else{p.yt.unMute();p.yt.setVolume(100);}p.yt.playVideo();}catch(e){}
-  p.ui();return;
-}
-loadYT(function(){if(!p.act||p.yt||p.plain)return;var d=document.createElement("div");p.pl.appendChild(d);
-/* Jalankan autoplay hanya setelah onReady sempat mengatur mute. */
-var v={autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0};
-if(/^https?:$/.test(location.protocol))v.origin=location.origin;
-if(p.amb){v.loop=1;v.playlist=p.id}
-p.yt=new YT.Player(d,{host:HOST,videoId:p.id,width:"100%",height:"100%",playerVars:v,events:{
-onReady:function(e){p.ready=true;if(p.muted)e.target.mute();else{e.target.unMute();e.target.setVolume(100)}e.target.playVideo();p.ui()},
-onStateChange:function(e){var s=e.data;if(s===1){p.el.classList.add("pl");clearTimeout(p.fb);clearTimeout(p.to)}
-if(s===0&&!p.amb){p.stop(true);M.refresh();return}
-if(s===2&&p.amb&&p.act&&!p.userPaused&&(p.rt=(p.rt||0)+1)<5)setTimeout(function(){try{if(p.act&&!p.userPaused)p.yt.playVideo()}catch(x){}},250);
-p.ui()}}});
-clearTimeout(p.fb);p.fb=setTimeout(function(){if(!p.act||!p.yt||!p.yt.getPlayerState)return;var s=p.yt.getPlayerState();if(s!==1&&s!==3){p.yt.mute();p.muted=true;p.yt.playVideo();p.ui()}},1800)});
-clearTimeout(p.to);p.to=setTimeout(function(){p.plainFallback()},6500);p.ui()};
+if("IntersectionObserver"in window&&io!=="none"){new IntersectionObserver(function(en){var v=en[0].isIntersecting;if(io==="want"){p.want=v;M.refresh()}else if(!v&&p.act){p.stop();M.refresh()}},{threshold:io==="want"?.4:.15}).observe(el)}
+/* Siapkan player lebih awal, tanpa memutar video, agar klik pertama tidak menunggu iframe dibuat. */
+if(o.preload===true||d.preload==="1"){
+  if("IntersectionObserver"in window){
+    var prepIO=new IntersectionObserver(function(en){if(en[0].isIntersecting){p.prepare();prepIO.disconnect()}},{rootMargin:"700px 0px",threshold:0.01});
+    prepIO.observe(el);
+  }else{p.prepare();}
+}}
+P.prototype.prepare=function(){
+  var p=this;if(!p.id||p.yt||p.loading||p.plain)return;
+  p.loading=true;
+  loadYT(function(){
+    if(!p.id||p.yt||p.plain){p.loading=false;return;}
+    var holder=document.createElement("div");p.pl.appendChild(holder);
+    var vars={autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0};
+    if(/^https?:$/.test(location.protocol))vars.origin=location.origin;
+    if(p.amb){vars.loop=1;vars.playlist=p.id;}
+    p.yt=new YT.Player(holder,{host:HOST,videoId:p.id,width:"100%",height:"100%",playerVars:vars,events:{
+      onReady:function(e){
+        p.ready=true;p.loading=false;
+        try{e.target.mute();e.target.setVolume(0);if(p.id)e.target.cueVideoById(p.id);}catch(x){}
+        if(p.act){try{e.target.playVideo();}catch(x){}}
+        p.ui();
+      },
+      onStateChange:function(e){
+        var state=e.data;
+        if(state===1){p.el.classList.add("pl");clearTimeout(p.fb);clearTimeout(p.to);}
+        if(state===0&&!p.amb){p.stop(true);M.refresh();return;}
+        p.ui();
+      },
+      onError:function(){p.loading=false;}
+    }});
+  });
+};
+P.prototype.setSource=function(id,t,lb){
+  var p=this;
+  /* Untuk player 22 Style, gunakan iframe yang sudah disiapkan dan cukup cue video baru. */
+  if(p.yt&&p.ready&&!p.plain){
+    try{p.yt.mute();p.yt.setVolume(0);if(id)p.yt.cueVideoById(id);}catch(e){}
+    p.muted=true;p.act=false;p.user=false;p.parked=false;p.wantSound=false;p.userPaused=false;
+    p.el.classList.remove("act","pl","plain");
+  }else{p.stop(true);}
+  p.id=id;p.t=t||p.t;p.el.classList.toggle("empty",!id);
+  if(id)p.img.src="https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";else p.img.removeAttribute("src");
+  var l=p.el.querySelector(".fr-l");if(lb){if(!l){l=document.createElement("span");l.className="fr-l";p.el.appendChild(l)}l.innerHTML="<i></i>";l.appendChild(document.createTextNode(lb))}else if(l)l.remove();
+  p.el.setAttribute("aria-label",p.t);p.ui();
+};
+P.prototype.start=function(snd,user){
+  var p=this;if(p.act||!p.id)return;if(!M.claim(p,!!user))return;
+  p.act=true;p.user=!!user;p.autoMuted=false;p.userPaused=false;p.rt=0;p.el.classList.add("act");
+  p.wantSound=!!snd&&!!user;p.muted=!p.wantSound;
+  /* Player sudah disiapkan: play langsung dari aksi klik, tidak perlu membuat iframe baru. */
+  if(p.yt&&p.ready&&!p.plain){
+    p.parked=false;
+    try{if(p.muted){p.yt.mute();p.yt.setVolume(0);}else{p.yt.unMute();p.yt.setVolume(100);}p.yt.playVideo();}catch(e){}
+    p.ui();return;
+  }
+  /* Player baru selalu mulai muted agar browser mobile tidak menolak pemutaran awal.
+     Suara dinyalakan segera setelah state PLAYING tercapai bila pengguna meminta play. */
+  p.muted=true;
+  loadYT(function(){
+    if(!p.act||p.yt||p.plain)return;
+    var holder=document.createElement("div");p.pl.appendChild(holder);
+    var v={autoplay:0,controls:0,playsinline:1,rel:0,modestbranding:1,iv_load_policy:3,cc_load_policy:0,disablekb:1,fs:0};
+    if(/^https?:$/.test(location.protocol))v.origin=location.origin;
+    if(p.amb){v.loop=1;v.playlist=p.id;}
+    p.yt=new YT.Player(holder,{host:HOST,videoId:p.id,width:"100%",height:"100%",playerVars:v,events:{
+      onReady:function(e){p.ready=true;try{e.target.mute();e.target.setVolume(0);e.target.playVideo();}catch(x){}p.ui();},
+      onStateChange:function(e){
+        var state=e.data;
+        if(state===1){
+          p.el.classList.add("pl");clearTimeout(p.fb);clearTimeout(p.to);
+          if(p.wantSound&&p.user){try{e.target.unMute();e.target.setVolume(100);p.muted=false;}catch(x){}}
+          p.wantSound=false;
+        }
+        if(state===0&&!p.amb){p.stop(true);M.refresh();return;}
+        if(state===2&&p.amb&&p.act&&!p.userPaused&&(p.rt=(p.rt||0)+1)<5){setTimeout(function(){try{if(p.act&&!p.userPaused)p.yt.playVideo();}catch(x){}},250);}
+        p.ui();
+      },
+      onError:function(){p.loading=false;}
+    }});
+    p.loading=true;
+    clearTimeout(p.fb);p.fb=setTimeout(function(){
+      if(!p.act||!p.yt||!p.yt.getPlayerState)return;
+      var state=p.yt.getPlayerState();
+      if(state!==1&&state!==3){try{p.yt.mute();p.muted=true;p.yt.playVideo();}catch(e){}p.ui();}
+    },1400);
+  });
+  clearTimeout(p.to);p.to=setTimeout(function(){p.plainFallback();},6500);p.ui();
+};
 P.prototype.plainFallback=function(){var p=this;if(!p.act||p.el.classList.contains("pl"))return;
-try{p.yt&&p.yt.destroy()}catch(e){}p.yt=null;p.ready=false;p.pl.innerHTML="";
-var f=document.createElement("iframe");f.src=HOST+"/embed/"+encodeURIComponent(p.id)+"?autoplay=1&mute="+(p.muted?1:0)+"&controls=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist="+encodeURIComponent(p.id);
+try{p.yt&&p.yt.destroy()}catch(e){}p.yt=null;p.ready=false;p.loading=false;p.pl.innerHTML="";
+var f=document.createElement("iframe");f.src=HOST+"/embed/"+encodeURIComponent(p.id)+"?autoplay=1&mute=1&controls=1&playsinline=1&rel=0&modestbranding=1&loop=1&playlist="+encodeURIComponent(p.id);
 f.setAttribute("allow","autoplay; encrypted-media; picture-in-picture");f.setAttribute("allowfullscreen","");f.title=p.t;p.pl.appendChild(f);p.plain=true;p.el.classList.add("plain","pl")};
-P.prototype.stop=function(hard){var p=this;clearTimeout(p.fb);clearTimeout(p.to);if(p.keep&&!hard&&p.yt&&p.ready&&!p.plain){try{p.yt.pauseVideo()}catch(e){}p.parked=true;p.act=false;p.user=false;p.el.classList.remove("act");return}try{p.yt&&p.yt.destroy()}catch(e){}p.yt=null;p.ready=false;p.parked=false;p.pl.innerHTML="";p.plain=false;p.act=false;p.user=false;p.el.classList.remove("act","pl","plain")};
+P.prototype.stop=function(hard){var p=this;clearTimeout(p.fb);clearTimeout(p.to);p.wantSound=false;
+if(p.keep&&!hard&&p.yt&&p.ready&&!p.plain){try{p.yt.pauseVideo()}catch(e){}p.parked=true;p.act=false;p.user=false;p.el.classList.remove("act");return}
+try{p.yt&&p.yt.destroy()}catch(e){}p.yt=null;p.ready=false;p.loading=false;p.parked=false;p.pl.innerHTML="";p.plain=false;p.act=false;p.user=false;p.el.classList.remove("act","pl","plain")};
 P.prototype.ui=function(){var p=this,s=-2;try{s=p.yt&&p.yt.getPlayerState?p.yt.getPlayerState():-2}catch(e){}
 p.bp.innerHTML=s===2?I.play:I.pause;p.bp.setAttribute("aria-label",s===2?"Lanjutkan video":"Jeda video");
 p.bs.innerHTML=p.muted?I.off:I.on;p.bs.setAttribute("aria-label",p.muted?"Nyalakan suara":"Matikan suara")};
@@ -1857,7 +1940,14 @@ box.classList.remove("sw");void box.offsetWidth;box.classList.add("sw");
 var c=t.children[cur];t.scrollTo({left:c.offsetLeft-t.clientWidth/2+c.offsetWidth/2,behavior:"smooth"});M.refresh()};
 t.addEventListener("click",function(e){var c=e.target.closest("button");if(c)show(+c.dataset.i)});
 [].forEach.call(document.querySelectorAll(".ss-b"),function(x){x.addEventListener("click",function(){show(cur+ +x.dataset.s)})});
-show(0)}
+show(0);
+/* Warm-up 22 Style dilakukan sebelum section terlihat, sehingga klik pertama cukup memanggil playVideo. */
+var styleScope=$("lp-style")&&$("lp-style").closest("section");
+if("IntersectionObserver"in window&&styleScope){
+  var stylePrep=new IntersectionObserver(function(entries){if(entries[0].isIntersecting){sp.prepare();stylePrep.disconnect();}},{rootMargin:"700px 0px",threshold:0.01});
+  stylePrep.observe(styleScope);
+}else{sp.prepare();}
+}
 })();
 </script>
 </body>
